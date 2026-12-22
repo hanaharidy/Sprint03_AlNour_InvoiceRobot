@@ -1,0 +1,6 @@
+{
+  "Name": "AlNour_InvoiceDispatcher",
+  "ProjectType": "Process",
+  "Description": "Adds one item to the AlNour_Invoices queue for every invoice PDF in Input/Invoices.",
+  "MainFile": "Main.xaml"
+}

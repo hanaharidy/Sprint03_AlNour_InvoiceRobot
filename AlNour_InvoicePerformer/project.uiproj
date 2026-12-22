@@ -1,0 +1,6 @@
+{
+  "Name": "AlNour_InvoicePerformer",
+  "ProjectType": "Process",
+  "Description": "Checks each invoice from the AlNour_Invoices queue against the approval rules and records OK and Needs approval invoices in the register.",
+  "MainFile": "Main.xaml"
+}
