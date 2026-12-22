@@ -1,0 +1,8 @@
+# UiPath: never commit these
+.local/
+.objects/
+.screenshots/
+.tmh/
+*.nupkg
+Exceptions_Screenshots/
+Output/
