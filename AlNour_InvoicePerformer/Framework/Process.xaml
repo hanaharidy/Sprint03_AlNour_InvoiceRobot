@@ -100,7 +100,8 @@
   </TextExpression.ReferencesForImplementation>
   <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="579,2316" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" Name="registerPath" />
+      <Variable x:TypeArguments="x:String" Name="registerNumbers" />
+      <Variable x:TypeArguments="s:String[]" Name="registerPath" />
       <Variable x:TypeArguments="x:String" Name="vendorsPath" />
       <Variable x:TypeArguments="x:String" Name="ruleStatus" />
       <Variable x:TypeArguments="x:String" Name="invoiceNo" />
@@ -146,7 +147,7 @@
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
             <ui:AssignOperation.To>
-              <OutArgument x:TypeArguments="x:String">[registerPath]</OutArgument>
+              <OutArgument x:TypeArguments="s:String[]">[registerPath]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
               <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DataRootPath").ToString, "Register.xlsx")]</InArgument>
@@ -163,10 +164,10 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[Path.Combine(in_Config("DataRootPath").ToString, in_TransactionItem.SpecificContent("FilePath").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LoadKnownVendors - Invoke Workflow File (LoadKnownVendors.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="True" WorkflowFileName="LoadKnownVendors.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LoadKnownVendors - Invoke Workflow File (Invoice\LoadKnownVendors.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="True" WorkflowFileName="Invoice\LoadKnownVendors.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <InArgument x:TypeArguments="x:String" x:Key="in_VendorsPath">[vendorsPath]</InArgument>
-        <OutArgument x:TypeArguments="x:String" x:Key="out_KnownVendors">[knownVendors]</OutArgument>
+        <OutArgument x:TypeArguments="s:String[]" x:Key="out_KnownVendors">[knownVendors]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VendorsPath">[System.IO.Path.Combine(in_Config("DataRootPath").ToString, in_Config("VendorsPath").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -184,10 +185,10 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_Text">[strText]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ReadRegisterInvoiceNos.xaml - Invoke Workflow File (Invoice\ReadRegisterInvoiceNos.xaml.)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Invoice\ReadRegisterInvoiceNos.xaml.">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ReadRegisterInvoiceNos - Invoke Workflow File (Invoice\ReadRegisterInvoiceNos.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Invoice\ReadRegisterInvoiceNos.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <OutArgument x:TypeArguments="s:String[]" x:Key="out_InvoiceNos" />
-        <InArgument x:TypeArguments="x:String" x:Key="in_RegisterPath" />
+        <InArgument x:TypeArguments="x:String" x:Key="in_RegisterPath">[System.IO.Path.Combine(in_Config("DataRootPath").ToString, in_Config("RegisterPath").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CheckInvoiceRules - Invoke Workflow File (Invoice\CheckInvoiceRules.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Invoice\CheckInvoiceRules.xaml">
