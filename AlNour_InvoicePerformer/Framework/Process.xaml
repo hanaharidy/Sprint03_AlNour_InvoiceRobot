@@ -1,5 +1,7 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="argument1" Type="InArgument(x:String)" />
+    <x:Property Name="in_RegisterPath" Type="InArgument(x:String)" />
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
   </x:Members>
@@ -39,6 +41,8 @@
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>System.Reflection</x:String>
       <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Globalization</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -96,9 +100,15 @@
       <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
       <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="579,2695" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="579,1225" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="ruleReason" />
       <Variable x:TypeArguments="s:String[]" Name="registerNumbers" />
@@ -118,7 +128,7 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:MultipleAssign DisplayName="Reset invoice variables" sap:VirtualizedContainerService.HintSize="478,304" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:MultipleAssign DisplayName="Reset invoice variables" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="8">
           <ui:AssignOperation sap:VirtualizedContainerService.HintSize="334,37" sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -134,7 +144,7 @@
               <OutArgument x:TypeArguments="x:String">[vendorsPath]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DataRootPath").ToString, "Vendors.xlsx")]</InArgument>
+              <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DataRootPath").ToString, in_Config("VendorsPath").ToString)]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
@@ -142,7 +152,7 @@
               <OutArgument x:TypeArguments="x:String">[registerPath]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DataRootPath").ToString, "Register.xlsx")]</InArgument>
+              <InArgument x:TypeArguments="x:String">[Path.Combine(in_Config("DataRootPath").ToString, in_Config("RegisterPath").ToString)]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
@@ -169,26 +179,42 @@
               <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strVendor]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_10">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="x:String">[strInvoiceDate]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <ui:LogMessage DisplayName="Log process start" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Started Process&quot;]" />
-    <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="478,123" sap2010:WorkflowViewState.IdRef="AddLogFields_1">
+    <ui:LogMessage DisplayName="Log process start" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="AddLogFields_1">
       <ui:AddLogFields.Fields>
         <InArgument x:TypeArguments="x:String" x:Key="InvoiceFile">[in_TransactionItem.SpecificContent("FileName").ToString]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="InvoiceNo">Unknown</InArgument>
       </ui:AddLogFields.Fields>
     </ui:AddLogFields>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read invoice text" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Invoice\ReadInvoiceText.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read invoice text" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Invoice\ReadInvoiceText.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <OutArgument x:TypeArguments="x:String" x:Key="out_Text">[strText]</OutArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[Path.Combine(in_Config("DataRootPath").ToString, in_TransactionItem.SpecificContent("FilePath").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LoadKnownVendors - Invoke Workflow File (Invoice\LoadKnownVendors.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="True" WorkflowFileName="Invoice\LoadKnownVendors.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="LoadKnownVendors - Invoke Workflow File (Invoice\LoadKnownVendors.xaml)" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="True" WorkflowFileName="Invoice\LoadKnownVendors.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <OutArgument x:TypeArguments="s:String[]" x:Key="out_KnownVendors">[knownVendors]</OutArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_VendorsPath">[System.IO.Path.Combine(in_Config("DataRootPath").ToString, in_Config("VendorsPath").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_VendorsPath">[vendorsPath]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -197,7 +223,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Extract invoice fields" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoice\ExtractInvoiceFields.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Extract invoice fields" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Invoice\ExtractInvoiceFields.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <OutArgument x:TypeArguments="x:String" x:Key="out_Total">[strTotal]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_Vendor">[strVendor]</OutArgument>
@@ -206,69 +232,76 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_Text">[strText]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="478,123" sap2010:WorkflowViewState.IdRef="AddLogFields_2">
+    <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="AddLogFields_2">
       <ui:AddLogFields.Fields>
         <InArgument x:TypeArguments="x:String" x:Key="InvoiceNo">[strInvoiceNo]</InArgument>
       </ui:AddLogFields.Fields>
     </ui:AddLogFields>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ReadRegisterInvoiceNos - Invoke Workflow File (Invoice\ReadRegisterInvoiceNos.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Invoice\ReadRegisterInvoiceNos.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Read register numbers" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Invoice\ReadRegisterInvoiceNos.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <OutArgument x:TypeArguments="s:String[]" x:Key="out_InvoiceNos" />
         <InArgument x:TypeArguments="x:String" x:Key="in_RegisterPath">[System.IO.Path.Combine(in_Config("DataRootPath").ToString, in_Config("RegisterPath").ToString)]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="CheckInvoiceRules - Invoke Workflow File (Invoice\CheckInvoiceRules.xaml)" sap:VirtualizedContainerService.HintSize="478,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Invoice\CheckInvoiceRules.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Check invoice rules" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Invoice\CheckInvoiceRules.xaml">
       <ui:InvokeWorkflowFile.Arguments>
-        <OutArgument x:TypeArguments="x:String" x:Key="out_Reason" />
-        <OutArgument x:TypeArguments="x:String" x:Key="out_Status" />
-        <InArgument x:TypeArguments="x:Decimal" x:Key="in_ApprovalLimit" />
-        <InArgument x:TypeArguments="s:String[]" x:Key="in_RegisterInvoiceNos" />
-        <InArgument x:TypeArguments="s:String[]" x:Key="in_KnownVendors" />
-        <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceNo" />
-        <InArgument x:TypeArguments="x:String" x:Key="in_Vendor" />
-        <InArgument x:TypeArguments="x:String" x:Key="in_Total" />
+        <OutArgument x:TypeArguments="x:String" x:Key="out_Reason">[ruleReason]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[ruleStatus]</OutArgument>
+        <InArgument x:TypeArguments="x:Decimal" x:Key="in_ApprovalLimit">[Decimal.Parse(in_Config("ApprovalLimit").ToString, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="in_RegisterInvoiceNos">[registerNumbers]</InArgument>
+        <InArgument x:TypeArguments="s:String[]" x:Key="in_KnownVendors">[knownVendors]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceNo">[strInvoiceNo]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Vendor">[strVendor]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_Total">[strTotal]</InArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
-    <If Condition="[ruleStatus.Trim.Equals(&quot;OK&quot;, StringComparison.OrdinalIgnoreCase) OrElse ruleStatus.Trim.Equals(&quot;Needs approval&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="478,985" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[ruleStatus.Trim.Equals(&quot;OK&quot;, StringComparison.OrdinalIgnoreCase) OrElse ruleStatus.Trim.Equals(&quot;Needs approval&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="452,612" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,351" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="AppendRegisterRow - Invoke Workflow File (Invoice\AppendRegisterRow.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Invoice\AppendRegisterRow.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="AppendRegisterRow - Invoke Workflow File (Invoice\AppendRegisterRow.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Invoice\AppendRegisterRow.xaml">
             <ui:InvokeWorkflowFile.Arguments>
-              <InArgument x:TypeArguments="x:Decimal" x:Key="in_TotalEGP" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_RobotName" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_Status" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_Vendor" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceDate" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceNo" />
-              <InArgument x:TypeArguments="x:String" x:Key="in_RegisterPath" />
+              <InArgument x:TypeArguments="x:Decimal" x:Key="in_TotalEGP">[Decimal.Parse(strTotal, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RobotName">AlNour_InvoicePerformer</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Status">[ruleStatus]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_Vendor">[strVendor]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceDate">[strInvoiceDate]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_InvoiceNo">[strInvoiceNo]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_RegisterPath">[registerPath]</InArgument>
             </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
           </ui:InvokeWorkflowFile>
-          <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="AddLogFields_4">
-            <ui:AddLogFields.Fields>
-              <InArgument x:TypeArguments="x:String" x:Key="ErrorType">[Nothing]</InArgument>
-            </ui:AddLogFields.Fields>
-          </ui:AddLogFields>
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,472" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,222" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Rejected: &quot; &amp; ruleStatus]" />
-          <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="AddLogFields_3">
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Rejected: &quot; &amp; ruleStatus]" />
+          <ui:AddLogFields DisplayName="Add Log Fields" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="AddLogFields_3">
             <ui:AddLogFields.Fields>
               <InArgument x:TypeArguments="x:String" x:Key="ErrorType">Business</InArgument>
             </ui:AddLogFields.Fields>
           </ui:AddLogFields>
-          <Throw Exception="[New BusinessRuleException(&quot;Rejected: &quot; &amp; ruleStatus)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw Exception="[New BusinessRuleException(&quot;Rejected: &quot; &amp; ruleStatus)]" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Else>
     </If>
