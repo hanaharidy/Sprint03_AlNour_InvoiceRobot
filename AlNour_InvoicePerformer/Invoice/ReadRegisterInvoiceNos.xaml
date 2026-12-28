@@ -45,6 +45,7 @@
       <x:String>UiPath.Shared.Activities</x:String>
       <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -106,6 +107,7 @@
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <Sequence DisplayName="ReadRegisterInvoiceNos" sap:VirtualizedContainerService.HintSize="835.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
@@ -117,7 +119,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:ReadRange DataTable="{x:Null}" AddHeaders="True" DisplayName="Read - Existing Register Invoice Numbers" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:A1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(&quot;Data\\Invoices_Register.xlsx&quot;)]" />
+    <ui:ReadRange AddHeaders="True" DataTable="[dt_Register]" DisplayName="Read - Existing Register Invoice Numbers" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:A1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
     <Assign DisplayName="Build - Existing Invoice Numbers Array" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="s:String[]">[out_InvoiceNos]</OutArgument>
