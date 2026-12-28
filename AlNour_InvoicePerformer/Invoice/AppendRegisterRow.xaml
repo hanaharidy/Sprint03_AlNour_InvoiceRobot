@@ -246,8 +246,8 @@
                       <InArgument x:TypeArguments="x:Int32">[1]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:AppendRange DataTable="[dt_NewRow]" DisplayName="Append - New Invoice to Register" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="AppendRange_7" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(&quot;Data\\Invoices_Register.xlsx&quot;)]" />
-                  <ui:ReadRange AddHeaders="True" DataTable="[dt_Verification]" DisplayName="Read - Register for Verification" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_13" Range="A1:G1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(&quot;Data\\Invoices_Register.xlsx&quot;)]" />
+                  <ui:AppendRange DataTable="[dt_NewRow]" DisplayName="Append - New Invoice to Register" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="AppendRange_7" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
+                  <ui:ReadRange AddHeaders="True" DataTable="[dt_Verification]" DisplayName="Read - Register for Verification" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_13" Range="A1:G1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
                   <Assign DisplayName="Verify Appended Invoice Data" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_22">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Boolean">[isVerified]</OutArgument>
