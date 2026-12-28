@@ -1,0 +1,27 @@
+{
+  "Settings": {
+    "logF_BusinessProcessName": "AlNour_InvoiceDispatcher",
+    "QueueName": "AlNour_Invoices",
+    "OrchestratorFolder": "mazennafe3251@gmail.com's workspace",
+    "EmailCredentialAsset": "Email",
+    "InputFile": "Data\\Input\\TravellersRequests.xlsx",
+    "ReporterMail": "mezo44y@gmail.com"
+  },
+  "Constants": {
+    "MaxRetryNumber": 0,
+    "MaxConsecutiveSystemExceptions": 0,
+    "ExScreenshotsFolderPath": "Exceptions_Screenshots",
+    "LogMessage_GetTransactionData": "Processing Transaction Number: ",
+    "LogMessage_GetTransactionDataError": "Error getting transaction data for Transaction Number: ",
+    "LogMessage_Success": "Transaction Successful.",
+    "LogMessage_BusinessRuleException": "Business rule exception.",
+    "LogMessage_ApplicationException": "System exception.",
+    "ExceptionMessage_ConsecutiveErrors": "The maximum number of consecutive system exceptions was reached. ",
+    "RetryNumberGetTransactionItem": 2,
+    "RetryNumberSetTransactionStatus": 2,
+    "ShouldMarkJobAsFaulted": false,
+    "AddedCount": 0,
+    "RefusedCount": 0,
+    "DuplicateCount": 0
+  }
+}

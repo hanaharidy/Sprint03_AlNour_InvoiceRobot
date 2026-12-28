@@ -2,8 +2,62 @@
   "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
   "entryPoints": [
     {
+      "filePath": "Framework\\Process.xaml",
+      "uniqueId": "e0a5e06f-7327-4c13-bb86-bc68237ca3bd",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_TransactionItem": {
+            "type": "object",
+            "properties": {
+              "RowError": {
+                "type": "string"
+              },
+              "RowState": {
+                "enum": [
+                  "Detached",
+                  "Unchanged",
+                  "Added",
+                  "Deleted",
+                  "Modified"
+                ],
+                "readOnly": true
+              },
+              "Table": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "readOnly": true
+              },
+              "ItemArray": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "HasErrors": {
+                "type": "boolean",
+                "readOnly": true
+              }
+            },
+            "description": "Transaction item to be processed."
+          },
+          "in_Config": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object"
+            },
+            "description": "Dictionary structure to store configuration data of the process (settings, constants and assets)."
+          }
+        },
+        "required": []
+      }
+    },
+    {
       "filePath": "Main.xaml",
-      "uniqueId": "34a819e9-01af-4185-a57a-af9f1688c4c9",
+      "uniqueId": "4979463d-507e-411a-8188-123b4ad15091",
       "type": "process"
     }
   ]

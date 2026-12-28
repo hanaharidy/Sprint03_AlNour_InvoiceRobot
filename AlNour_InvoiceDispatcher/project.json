@@ -1,10 +1,14 @@
 {
   "name": "AlNour_InvoiceDispatcher",
-  "projectId": "42e91559-dfd7-4789-ad2b-e1cfae8907bc",
-  "description": "Adds one item to the AlNour_Invoices queue for every invoice PDF in Input/Invoices.",
+  "projectId": "5b2745d4-0f2f-4664-9ae0-d5b039fb3beb",
+  "description": "Robotic Enterprise Framework",
   "main": "Main.xaml",
   "dependencies": {
-    "UiPath.System.Activities": "[26.12.0]"
+    "UiPath.Excel.Activities": "[3.8.1]",
+    "UiPath.Mail.Activities": "[2.13.11]",
+    "UiPath.System.Activities": "[26.12.0]",
+    "UiPath.Testing.Activities": "[26.10.0]",
+    "UiPath.UIAutomation.Activities": "[26.10.11]"
   },
   "webServices": [],
   "entitiesStores": [],
@@ -38,14 +42,63 @@
     "processOptions": {
       "ignoredFiles": []
     },
-    "fileInfoCollection": [],
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "e3414a58-f4ea-44fb-95c4-2561565f76f7",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\GetTransactionDataTestCase.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "9ceb5fed-426c-4c0e-a0e1-b02fcf13e838",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\InitAllApplicationsTestCase.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "17991d17-5bd0-4b6e-816a-24020558ac4d",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\InitAllSettingsTestCase.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "54e1a334-9b6f-4c33-a15a-49e1b0acee32",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\MainTestCase.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "2eabb5b0-f382-4c09-9e5a-2d5331f59484",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\ProcessTestCase.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "25a033e5-bd9a-41d4-8d2d-85d5f1202a71",
+        "testCaseType": "TestCase",
+        "executionTemplateType": "Local",
+        "fileName": "Tests\\WorkflowTestCaseTemplate.xaml"
+      }
+    ],
     "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
   "entryPoints": [
     {
       "filePath": "Main.xaml",
-      "uniqueId": "34a819e9-01af-4185-a57a-af9f1688c4c9",
+      "uniqueId": "4979463d-507e-411a-8188-123b4ad15091",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Framework\\Process.xaml",
+      "uniqueId": "e0a5e06f-7327-4c13-bb86-bc68237ca3bd",
       "input": [],
       "output": []
     }
@@ -53,5 +106,6 @@
   "isTemplate": false,
   "templateProjectData": {},
   "publishData": {},
-  "targetFramework": "Windows"
+  "targetFramework": "Windows",
+  "dotNetVersion": "net10.0"
 }
