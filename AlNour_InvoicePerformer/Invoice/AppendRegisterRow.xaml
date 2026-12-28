@@ -141,10 +141,10 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:RetryScope ContinueOnError="False" DisplayName="Retry - Append Register Safely" sap:VirtualizedContainerService.HintSize="521.6,3755.2" sap2010:WorkflowViewState.IdRef="RetryScope_2" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Warn" RetryInterval="00:00:05" StopRetryingOnBusinessException="True">
+    <ui:RetryScope ContinueOnError="False" DisplayName="Retry - Append Register Safely" sap:VirtualizedContainerService.HintSize="521.6,2793.6" sap2010:WorkflowViewState.IdRef="RetryScope_2" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Warn" RetryInterval="00:00:05" StopRetryingOnBusinessException="True">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="520,3557.6" sap2010:WorkflowViewState.IdRef="Sequence_25">
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="520,2587.2" sap2010:WorkflowViewState.IdRef="Sequence_25">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -203,25 +203,25 @@
                 </ActivityAction>
               </ui:ForEachRow.Body>
             </ui:ForEachRow>
-            <If Condition="[invoiceExists]" DisplayName="Check Invoice Already Exists" sap:VirtualizedContainerService.HintSize="486.4,2378.4" sap2010:WorkflowViewState.IdRef="If_9">
+            <If Condition="[invoiceExists]" DisplayName="Check Invoice Already Exists" sap:VirtualizedContainerService.HintSize="486.4,1408" sap2010:WorkflowViewState.IdRef="If_9">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484.8,225.6" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_29">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log - Duplicate Invoice Skipped" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[&quot;Duplicate invoice skipped: &quot; + in_InvoiceNo]" />
+                  <ui:LogMessage DisplayName="Log - Duplicate Invoice Skipped" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[&quot;Duplicate invoice skipped: &quot; + in_InvoiceNo]" />
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,1991.2" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,1020.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign DisplayName="Get Current Register Row Count" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_19">
+                  <Assign DisplayName="Get Current Register Row Count" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_19">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Int32">[startRowCount]</OutArgument>
                     </Assign.To>
@@ -229,7 +229,7 @@
                       <InArgument x:TypeArguments="x:Int32">[dt_Register.Rows.Count]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <Assign DisplayName="Create New Register DataTable" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_20">
+                  <Assign DisplayName="Create New Register DataTable" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_20">
                     <Assign.To>
                       <OutArgument x:TypeArguments="sd:DataTable">[dt_NewRow]</OutArgument>
                     </Assign.To>
@@ -237,8 +237,8 @@
                       <InArgument x:TypeArguments="sd:DataTable">[dt_Register.Clone()]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&#xD;&#xA;    in_InvoiceNo,&#xD;&#xA;    in_InvoiceDate,&#xD;&#xA;    in_Vendor,&#xD;&#xA;    in_TotalEGP,&#xD;&#xA;    in_Status,&#xD;&#xA;    DateTime.Now.ToString(&quot;dd/MM/yyyy HH:mm&quot;),&#xD;&#xA;    in_RobotName&#xD;&#xA;}]" DataTable="[dt_NewRow]" DisplayName="Build New Invoice Row" sap:VirtualizedContainerService.HintSize="451.2,220" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
-                  <Assign DisplayName="Update Successful Append Count" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_21">
+                  <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&#xD;&#xA;    in_InvoiceNo,&#xD;&#xA;    in_InvoiceDate,&#xD;&#xA;    in_Vendor,&#xD;&#xA;    in_TotalEGP,&#xD;&#xA;    in_Status,&#xD;&#xA;    DateTime.Now.ToString(&quot;dd/MM/yyyy HH:mm&quot;),&#xD;&#xA;    in_RobotName&#xD;&#xA;}]" DataTable="[dt_NewRow]" DisplayName="Build New Invoice Row" sap:VirtualizedContainerService.HintSize="416,220" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
+                  <Assign DisplayName="Update Successful Append Count" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_21">
                     <Assign.To>
                       <OutArgument x:TypeArguments="x:Int32">[successCount]</OutArgument>
                     </Assign.To>
@@ -246,38 +246,7 @@
                       <InArgument x:TypeArguments="x:Int32">[1]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:AppendRange DataTable="[dt_NewRow]" DisplayName="Append - New Invoice to Register" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="AppendRange_7" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
-                  <ui:ReadRange AddHeaders="True" DataTable="[dt_Verification]" DisplayName="Read - Register for Verification" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_13" Range="A1:G1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
-                  <Assign DisplayName="Verify Appended Invoice Data" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_22">
-                    <Assign.To>
-                      <OutArgument x:TypeArguments="x:Boolean">[isVerified]</OutArgument>
-                    </Assign.To>
-                    <Assign.Value>
-                      <InArgument x:TypeArguments="x:Boolean">[dt_Verification.AsEnumerable().Any(Function(row) row("InvoiceNo").ToString.Trim.Equals(If(in_InvoiceNo, "").Trim, StringComparison.OrdinalIgnoreCase) AndAlso If(IsDBNull(row("TotalEGP")), 0D, Convert.ToDecimal(row("TotalEGP"))) = in_TotalEGP AndAlso row("Status").ToString.Trim.Equals(If(in_Status, "").Trim, StringComparison.OrdinalIgnoreCase))]</InArgument>
-                    </Assign.Value>
-                  </Assign>
-                  <If Condition="[isVerified]" DisplayName="Verify Register Append Result" sap:VirtualizedContainerService.HintSize="451.2,560.8" sap2010:WorkflowViewState.IdRef="If_10">
-                    <If.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_30">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log - Register Verification Successful" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Register row verified: &quot; + in_InvoiceNo]" />
-                      </Sequence>
-                    </If.Then>
-                    <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_31">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <Throw DisplayName="Throw - Register Verification Failed" Exception="[New Exception(&quot;Register verification failed: &quot; + in_InvoiceNo)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_3" />
-                      </Sequence>
-                    </If.Else>
-                  </If>
+                  <ui:AppendRange DataTable="[dt_NewRow]" DisplayName="Append - New Invoice to Register" sap:VirtualizedContainerService.HintSize="416,217.6" sap2010:WorkflowViewState.IdRef="AppendRange_7" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
                 </Sequence>
               </If.Else>
             </If>
@@ -288,5 +257,36 @@
         <ActivityFunc x:TypeArguments="x:Boolean" />
       </ui:RetryScope.Condition>
     </ui:RetryScope>
+    <ui:ReadRange AddHeaders="True" DataTable="[dt_Verification]" DisplayName="Read - Register for Verification" sap:VirtualizedContainerService.HintSize="521.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_14" Range="A1:G1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
+    <Assign DisplayName="Verify Appended Invoice Data" sap:VirtualizedContainerService.HintSize="521.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_23">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[isVerified]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[dt_Verification.AsEnumerable().Any(Function(row) row("InvoiceNo").ToString.Trim.Equals(If(in_InvoiceNo, "").Trim, StringComparison.OrdinalIgnoreCase) AndAlso If(IsDBNull(row("TotalEGP")), 0D, Convert.ToDecimal(row("TotalEGP"))) = in_TotalEGP AndAlso row("Status").ToString.Trim.Equals(If(in_Status, "").Trim, StringComparison.OrdinalIgnoreCase))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[isVerified]" DisplayName="Verify Register Append Result" sap:VirtualizedContainerService.HintSize="521.6,560.8" sap2010:WorkflowViewState.IdRef="If_11">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_33">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log - Register Verification Successful" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Register row verified: &quot; + in_InvoiceNo]" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_34">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Throw - Register Verification Failed" Exception="[New Exception(&quot;Register verification failed: &quot; + in_InvoiceNo)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_4" />
+        </Sequence>
+      </If.Else>
+    </If>
   </Sequence>
 </Activity>
