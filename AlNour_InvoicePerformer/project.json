@@ -42,7 +42,23 @@
     "processOptions": {
       "ignoredFiles": []
     },
-    "fileInfoCollection": [],
+    "fileInfoCollection": [
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "93bb9cf1-40ed-4c30-a339-fede09f1bbb0",
+        "dataVariationFilePath": ".variations\\Test_CheckInvoiceRules_TestData.json",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\TestCheckInvoiceRulesData.xaml"
+      },
+      {
+        "editingStatus": "InProgress",
+        "testCaseId": "90a22e69-7aaf-48cf-a3b3-002220033b1f",
+        "testCaseType": "TestCase",
+        "executionTemplateInvokeIsolated": false,
+        "fileName": "Tests\\TestCheckInvoiceRulesJustOverLimit.xaml"
+      }
+    ],
     "saveToCloud": false
   },
   "expressionLanguage": "VisualBasic",
