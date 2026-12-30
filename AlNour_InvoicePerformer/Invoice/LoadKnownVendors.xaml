@@ -46,6 +46,7 @@
       <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>UiPath.Platform</x:String>
+      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -108,9 +109,10 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="LoadKnownVendors" sap:VirtualizedContainerService.HintSize="835.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="LoadKnownVendors" sap:VirtualizedContainerService.HintSize="828.4000000000001,589.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Vendors" />
     </Sequence.Variables>
@@ -120,7 +122,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:ReadRange AddHeaders="True" DataTable="[dt_Vendors]" DisplayName="Read - Active Vendor List" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:C100" SheetName="Vendors" WorkbookPathResource="[LocalResource.FromPath(in_VendorsPath)]" />
-    <Assign DisplayName="Build - Active Vendors Array" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Build - Active Vendors Array" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="s:String[]">[out_KnownVendors]</OutArgument>
       </Assign.To>
@@ -131,5 +133,6 @@ Select(Function(row) row("VendorName").ToString.Trim).
 ToArray()]</InArgument>
       </Assign.Value>
     </Assign>
+    <ui:LogMessage DisplayName="Log known vendor count" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Known vendors loaded: &quot; &amp; out_KnownVendors.Length.ToString]" />
   </Sequence>
 </Activity>
