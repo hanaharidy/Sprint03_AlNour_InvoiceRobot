@@ -10,7 +10,7 @@ Repository: https://github.com/hanaharidy/Sprint03_AlNour_InvoiceRobot
 
 | Member | Role |
 |---|---|
-| Hana Tarek Abdelhalim Ibrahim Haridy | Team leader: project setup, register verification, framework work, testing and integration |
+| Hana Tarek Abdelhalim Ibrahim Haridy | Team leader: project design, register verification, framework work, code review and testing |
 | Mahmoud Yassin El-Sayed Ahmed Mahmoud | Performer framework developer |
 | Ahmed Mohamed Fadlya | Business rules and testing developer |
 | Mazen Ahmed | Dispatcher developer |
