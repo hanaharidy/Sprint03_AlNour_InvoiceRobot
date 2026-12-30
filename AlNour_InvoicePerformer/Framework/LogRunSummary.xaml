@@ -99,7 +99,7 @@
     </sap:WorkflowViewStateService.ViewState>
     <If Condition="[in_Config IsNot Nothing AndAlso in_Config.ContainsKey(&quot;StartRowCount&quot;)]" DisplayName="Check that the run started" sap:VirtualizedContainerService.HintSize="451.2,706.4" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,576" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Check that the run started - yes" sap:VirtualizedContainerService.HintSize="449.6,576" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

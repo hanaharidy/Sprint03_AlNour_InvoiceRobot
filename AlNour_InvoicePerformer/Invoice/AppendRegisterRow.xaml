@@ -132,8 +132,6 @@
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Register" />
       <Variable x:TypeArguments="x:Boolean" Name="invoiceExists" />
       <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="isVerified" />
-      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="startRowCount" />
-      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="successCount" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Verification" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
@@ -144,7 +142,7 @@
     <ui:RetryScope ContinueOnError="False" DisplayName="Retry - Append Register Safely" sap:VirtualizedContainerService.HintSize="521.6,2696" sap2010:WorkflowViewState.IdRef="RetryScope_2" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Warn" RetryInterval="00:00:05" StopRetryingOnBusinessException="True">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="520,2489.6" sap2010:WorkflowViewState.IdRef="Sequence_25">
+          <Sequence DisplayName="Retry - Append Register Safely - steps" sap:VirtualizedContainerService.HintSize="520,2489.6" sap2010:WorkflowViewState.IdRef="Sequence_25">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -165,7 +163,7 @@
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484.8,439.2" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                  <Sequence DisplayName="Check Each Register Row - steps" sap:VirtualizedContainerService.HintSize="484.8,439.2" sap2010:WorkflowViewState.IdRef="Sequence_28">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -173,7 +171,7 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <If Condition="[CurrentRow(&quot;InvoiceNo&quot;).ToString.Trim.Equals(If(in_InvoiceNo, &quot;&quot;).Trim, StringComparison.OrdinalIgnoreCase)]" DisplayName="Check Invoice Number Match" sap:VirtualizedContainerService.HintSize="451.2,379.2" sap2010:WorkflowViewState.IdRef="If_8">
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                        <Sequence DisplayName="Check Invoice Number Match - yes" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_26">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -196,7 +194,7 @@
             </ui:ForEachRow>
             <If Condition="[invoiceExists]" DisplayName="Check Invoice Already Exists" sap:VirtualizedContainerService.HintSize="486.4,1408" sap2010:WorkflowViewState.IdRef="If_9">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                <Sequence DisplayName="Check Invoice Already Exists - yes" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_29">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -206,20 +204,12 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,1020.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                <Sequence DisplayName="Check Invoice Already Exists - no" sap:VirtualizedContainerService.HintSize="449.6,1020.8" sap2010:WorkflowViewState.IdRef="Sequence_32">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <Assign DisplayName="Get Current Register Row Count" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_19">
-                    <Assign.To>
-                      <OutArgument x:TypeArguments="x:Int32">[startRowCount]</OutArgument>
-                    </Assign.To>
-                    <Assign.Value>
-                      <InArgument x:TypeArguments="x:Int32">[dt_Register.Rows.Count]</InArgument>
-                    </Assign.Value>
-                  </Assign>
                   <Assign DisplayName="Create New Register DataTable" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_20">
                     <Assign.To>
                       <OutArgument x:TypeArguments="sd:DataTable">[dt_NewRow]</OutArgument>
@@ -229,14 +219,6 @@
                     </Assign.Value>
                   </Assign>
                   <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {&#xA;    in_InvoiceNo,&#xA;    in_InvoiceDate,&#xA;    in_Vendor,&#xA;    in_TotalEGP,&#xA;    in_Status,&#xA;    DateTime.Now.ToString(&quot;dd/MM/yyyy HH:mm&quot;),&#xA;    in_RobotName&#xA;}]" DataTable="[dt_NewRow]" DisplayName="Build New Invoice Row" sap:VirtualizedContainerService.HintSize="416,220" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
-                  <Assign DisplayName="Update Successful Append Count" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_21">
-                    <Assign.To>
-                      <OutArgument x:TypeArguments="x:Int32">[successCount]</OutArgument>
-                    </Assign.To>
-                    <Assign.Value>
-                      <InArgument x:TypeArguments="x:Int32">[1]</InArgument>
-                    </Assign.Value>
-                  </Assign>
                   <ui:AppendRange DataTable="[dt_NewRow]" DisplayName="Append - New Invoice to Register" sap:VirtualizedContainerService.HintSize="416,217.6" sap2010:WorkflowViewState.IdRef="AppendRange_7" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
                 </Sequence>
               </If.Else>
@@ -259,7 +241,7 @@
     </Assign>
     <If Condition="[isVerified]" DisplayName="Verify Register Append Result" sap:VirtualizedContainerService.HintSize="521.6,560.8" sap2010:WorkflowViewState.IdRef="If_11">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_33">
+        <Sequence DisplayName="Verify Register Append Result - yes" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_33">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -269,7 +251,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_34">
+        <Sequence DisplayName="Verify Register Append Result - no" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_34">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>

@@ -105,7 +105,7 @@
     <ui:LogMessage DisplayName="Log message (Initialize applications)" sap:VirtualizedContainerService.HintSize="513.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Trace" Message="[&quot;Opening applications...&quot;]" />
     <If Condition="[Not in_Config.ContainsKey(&quot;StartRowCount&quot;)]" DisplayName="Set counters on first start" sap:VirtualizedContainerService.HintSize="513.6,655.2" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512,501.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
+        <Sequence DisplayName="Set counters on first start - yes" sap:VirtualizedContainerService.HintSize="512,501.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
