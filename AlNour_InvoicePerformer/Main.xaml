@@ -208,6 +208,14 @@
                               <InArgument x:TypeArguments="ui:QueueItem">[Nothing]</InArgument>
                             </Assign.Value>
                           </Assign>
+                          <Assign DisplayName="Keep queue error for End Process" sap2010:WorkflowViewState.IdRef="Assign_101">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="s:Exception">[SystemException]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="s:Exception">[Exception]</InArgument>
+                            </Assign.Value>
+                          </Assign>
                         </Sequence>
                       </ActivityAction>
                     </Catch>
