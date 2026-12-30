@@ -72,6 +72,23 @@ Settings are kept in `Data/Config.json` for the dispatcher and `Data/Config.xlsx
 
 A second run of both projects adds no new queue items and no new register rows.
 
+## Failure handling
+
+| Problem | What the robot does |
+|---|---|
+| Damaged invoice file | Takes a screenshot, the queue retries it, and the other invoices are still processed |
+| Register file is open in Excel | Writes no rows and stops after 3 system errors in a row. The other invoices stay in the queue |
+| Orchestrator cannot be reached | Tries 3 times to get an item, logs the error and marks the job as failed |
+
+## Submitted files
+
+- `Invoices_Register.xlsx` (top folder): the filled register from the final run. The one in `Data/` is the empty starting copy.
+- `Evidence/queue_statuses.png`: queue items and their final statuses
+- `Evidence/test_explorer.png`: test results
+- `Evidence/logs_by_InvoiceFile.csv`: run logs for each invoice
+- `Evidence/INV-4107_try1.png` to `try3.png`: the damaged file failing three times
+- `Evidence/analyzer_dispatcher.png` and `analyzer_performer.png`: Workflow Analyzer results
+
 ## Tests
 
 Open the performer project, open **Test Explorer** and click **Run All**. There are 9 tests: 8 data-driven rows and one case for a total just over the approval limit.
