@@ -1,11 +1,11 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="InitAllSettings" this:InitAllSettings.in_ConfigFile="Data\Config.json" this:InitAllSettings.in_ConfigSections="[{&quot;Settings&quot;,&quot;Constants&quot;}]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="InitAllSettings" this:InitAllSettings.in_ConfigFile="[&quot;Data\Config.json&quot;]" this:InitAllSettings.in_ConfigSections="[{&quot;Settings&quot;,&quot;Constants&quot;}]">
   <x:Members>
-    <x:Property sap2010:Annotation.AnnotationText="Path to the JSON configuration file that defines settings and constants." Name="in_ConfigFile" Type="InArgument(x:String)" />
-    <x:Property sap2010:Annotation.AnnotationText="Names of the sections of the configuration file that hold settings and constants." Name="in_ConfigSections" Type="InArgument(s:String[])" />
-    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings and constants)." Name="out_Config" Type="OutArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property sap2010:Annotation.AnnotationText="Path to the JSON configuration file that defines settings and constants." Name="in_ConfigFile" Type="InArgument(x:String)"/>
+    <x:Property sap2010:Annotation.AnnotationText="Names of the sections of the configuration file that hold settings and constants." Name="in_ConfigSections" Type="InArgument(s:String[])"/>
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings and constants)." Name="out_Config" Type="OutArgument(scg:Dictionary(x:String, x:Object))"/>
   </x:Members>
   <VisualBasic.Settings>
-    <x:Null />
+    <x:Null/>
   </VisualBasic.Settings>
   <sap:VirtualizedContainerService.HintSize>1382,2000</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>InitAllSettings_1</sap2010:WorkflowViewState.IdRef>
@@ -38,6 +38,13 @@
       <x:String>System.Xml.Serialization</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -80,12 +87,36 @@
       <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Initialize, populate and output a configuration Dictionary to be used throughout the project.&#xA;Settings and constants are read from the local JSON configuration file, one section at a time (by default the Settings and Constants sections).&#xA;Orchestrator artifacts such as queues and assets are not defined in the configuration file: they are declared as solution resources and referenced through bindings." DisplayName="Initialize All Settings" sap:VirtualizedContainerService.HintSize="1397.2,1800" sap2010:WorkflowViewState.IdRef="Sequence_18">
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Initialize, populate and output a configuration Dictionary to be used throughout the project.&#10;Settings and constants are read from the local JSON configuration file, one section at a time.&#10;Orchestrator artifacts such as queues and assets are not defined in the configuration file: they are declared as solution resources and referenced through bindings." DisplayName="Initialize All Settings" sap:VirtualizedContainerService.HintSize="828.4000000000001,1658.4" sap2010:WorkflowViewState.IdRef="Sequence_18">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Raw text content of the JSON configuration file." Name="ConfigJson" />
-      <Variable x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))" sap2010:Annotation.AnnotationText="Configuration file deserialized into sections of key/value pairs." Name="ConfigSections" />
+      <Variable x:TypeArguments="x:String" sap2010:Annotation.AnnotationText="Raw text content of the JSON configuration file." Name="ConfigJson"/>
+      <Variable x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))" sap2010:Annotation.AnnotationText="Configuration file deserialized into sections of key/value pairs." Name="ConfigSections"/>
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -93,8 +124,8 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message (Initialize All Settings)" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Trace" Message="[&quot;Initializing settings...&quot;]" />
-    <Assign DisplayName="Assign out_Config (initialization)" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Message (Initialize All Settings)" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Trace" Message="[&quot;Initializing settings...&quot;]"/>
+    <Assign DisplayName="Assign out_Config (initialization)" sap:VirtualizedContainerService.HintSize="451.2,56.8" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[out_Config]</OutArgument>
       </Assign.To>
@@ -102,8 +133,8 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)">[New Dictionary(of String, Object)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ReadTextFile sap2010:Annotation.AnnotationText="Read the whole JSON configuration file. The path is relative to the project folder." DisplayName="Read Text File (configuration file)" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" FileName="[in_ConfigFile]" Content="[ConfigJson]" />
-    <Assign sap2010:Annotation.AnnotationText="Deserialize the configuration file: each top-level JSON object is a section (e.g. Settings, Constants) holding key/value pairs." DisplayName="Assign ConfigSections (deserialize configuration file)" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <ui:ReadTextFile sap2010:Annotation.AnnotationText="Read the whole JSON configuration file. The path is relative to the project folder." DisplayName="Read Text File (configuration file)" sap2010:WorkflowViewState.IdRef="ReadTextFile_301" FileName="[in_ConfigFile]" Content="[ConfigJson]"/>
+    <Assign sap2010:Annotation.AnnotationText="Deserialize the configuration file: each top-level JSON object is a section (e.g. Settings, Constants) holding key/value pairs." DisplayName="Assign ConfigSections (deserialize configuration file)" sap2010:WorkflowViewState.IdRef="Assign_302">
       <Assign.To>
         <OutArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))">[ConfigSections]</OutArgument>
       </Assign.To>
@@ -111,30 +142,30 @@
         <InArgument x:TypeArguments="scg:Dictionary(x:String, scg:Dictionary(x:String, x:Object))">[JsonConvert.DeserializeObject(Of Dictionary(Of String, Dictionary(Of String, Object)))(ConfigJson)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each configuration section" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[in_ConfigSections]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For each configuration section" sap2010:WorkflowViewState.IdRef="ForEach`1_303" Values="[in_ConfigSections]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="x:String" Name="Section" />
+            <DelegateInArgument x:TypeArguments="x:String" Name="Section"/>
           </ActivityAction.Argument>
-          <Sequence sap2010:Annotation.AnnotationText="Read settings and constants from the configuration file and add them to the Config dictionary." DisplayName="Get local settings and constants" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence sap2010:Annotation.AnnotationText="Read settings and constants from the configuration file and add them to the Config dictionary." DisplayName="Get local settings and constants" sap2010:WorkflowViewState.IdRef="Sequence_304">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <If sap2010:Annotation.AnnotationText="Fail fast if a required section is missing from the configuration file." Condition="[ConfigSections.ContainsKey(Section)]" DisplayName="If configuration section exists" sap2010:WorkflowViewState.IdRef="If_1">
+            <If sap2010:Annotation.AnnotationText="Fail fast if a required section is missing from the configuration file." Condition="[ConfigSections.ContainsKey(Section)]" DisplayName="If configuration section exists" sap2010:WorkflowViewState.IdRef="If_305">
               <If.Then>
-                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_13">
-                  <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" CurrentIndex="{x:Null}" DisplayName="For each configuration entry" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[ConfigSections(Section)]">
+                <Sequence DisplayName="Save section settings" sap2010:WorkflowViewState.IdRef="Sequence_306">
+                  <ui:ForEach x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" CurrentIndex="{x:Null}" DisplayName="For each configuration entry" sap2010:WorkflowViewState.IdRef="ForEach`1_307" Values="[ConfigSections(Section)]">
                     <ui:ForEach.Body>
                       <ActivityAction x:TypeArguments="scg:KeyValuePair(x:String, x:Object)">
                         <ActivityAction.Argument>
-                          <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" Name="ConfigEntry" />
+                          <DelegateInArgument x:TypeArguments="scg:KeyValuePair(x:String, x:Object)" Name="ConfigEntry"/>
                         </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_14">
-                          <Assign DisplayName="Add Config key/value pair" sap2010:WorkflowViewState.IdRef="Assign_15">
+                        <Sequence DisplayName="Save one setting" sap2010:WorkflowViewState.IdRef="Sequence_308">
+                          <Assign DisplayName="Add Config key/value pair" sap2010:WorkflowViewState.IdRef="Assign_309">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Object">[out_Config(ConfigEntry.Key.Trim)]</OutArgument>
                             </Assign.To>
@@ -149,8 +180,8 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_12">
-                  <Throw DisplayName="Throw ConfigSectionNotFound Exception" Exception="[New Exception(&quot;Section '&quot; + Section + &quot;' was not found in the configuration file &quot; + in_ConfigFile)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                <Sequence DisplayName="Stop: section missing" sap2010:WorkflowViewState.IdRef="Sequence_310">
+                  <Throw DisplayName="Throw ConfigSectionNotFound Exception" Exception="[New Exception(&quot;Section '&quot; + Section + &quot;' was not found in the configuration file &quot; + in_ConfigFile)]" sap2010:WorkflowViewState.IdRef="Throw_311"/>
                 </Sequence>
               </If.Else>
             </If>
@@ -158,5 +189,60 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-  </Sequence>
+  <If Condition="[out_Config Is Nothing OrElse Not out_Config.ContainsKey(&quot;DataRootPath&quot;) OrElse String.IsNullOrWhiteSpace(out_Config(&quot;DataRootPath&quot;).ToString)]" DisplayName="Set data root if empty" sap:VirtualizedContainerService.HintSize="451.2,388" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Yes: Set data root if empty" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Use folder above project" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="Assign_17">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Object">[out_Config("DataRootPath")]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Object">[Directory.GetParent(Environment.CurrentDirectory).FullName]</InArgument>
+            </Assign.Value>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Assign>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[Not Directory.Exists(Path.Combine(out_Config(&quot;DataRootPath&quot;).ToString, out_Config(&quot;InvoicesFolder&quot;).ToString))]" DisplayName="Check invoices folder" sap:VirtualizedContainerService.HintSize="451.2,336" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Yes: Check invoices folder" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw DisplayName="Stop: invoices folder missing" Exception="[New System.IO.DirectoryNotFoundException(&quot;Invoices folder not found: &quot; &amp; out_Config(&quot;InvoicesFolder&quot;).ToString)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Throw>
+        </Sequence>
+      </If.Then>
+    </If>
+    </Sequence>
 </Activity>
