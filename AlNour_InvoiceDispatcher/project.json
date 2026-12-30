@@ -4,7 +4,9 @@
   "description": "Adds one item to the AlNour_Invoices queue for every invoice PDF in Input/Invoices.",
   "main": "Main.xaml",
   "dependencies": {
-    "UiPath.System.Activities": "[26.12.0]"
+    "UiPath.Excel.Activities": "[3.8.1]",
+    "UiPath.System.Activities": "[26.12.0]",
+    "UiPath.UIAutomation.Activities": "[26.10.11]"
   },
   "webServices": [],
   "entitiesStores": [],
