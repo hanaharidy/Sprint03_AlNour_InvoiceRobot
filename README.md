@@ -1,34 +1,77 @@
-# Sprint 3 Project: Al Nour Invoice Robot on REFramework (starter)
+# Al Nour Invoice Robot
 
-All data here is fictional. Do not add real vendor, invoice or personal data.
+A UiPath solution built on REFramework that processes supplier invoices for Al Nour. It reads PDF invoices, checks them against business rules and adds the accepted ones to the invoice register.
+
+All data in this project is fictional.
+
+Repository: https://github.com/hanaharidy/Sprint03_AlNour_InvoiceRobot
+
+## Team
+
+| Member | Role |
+|---|---|
+| Hana Tarek Abdelhalim Ibrahim Haridy | Team leader: project design, register verification, framework work, code review and testing |
+| Mahmoud Yassin El-Sayed Ahmed Mahmoud | Performer framework developer |
+| Ahmed Mohamed Fadlya | Business rules and testing developer |
+| Mazen Ahmed | Dispatcher developer |
+| Akram Ahmed Mohamed El Sayed Gad | Invoice reading developer |
+| Bassel Wael Kmal Zaki | Vendor list and register developer |
+
+## How it works
+
+1. **Dispatcher** reads the PDF files in `Input/Invoices` and adds one queue item for each file. The file name is the unique reference, so running it again does not create duplicates.
+2. **Performer** takes the items one by one, reads the invoice, checks the rules and updates the register.
+3. At the end of the run, the performer checks the register and writes a summary to the log.
+
+## Business rules
+
+| Case | Result |
+|---|---|
+| Total is missing | Rejected (business exception) |
+| Vendor is not on the approved list | Rejected (business exception) |
+| Invoice number is already in the register | Rejected (business exception) |
+| Total is above 50,000 EGP | Added to the register as "Needs approval" |
+| All checks pass | Added to the register as "OK" |
+
+A damaged file is treated as a system exception. The queue retries it, the robot takes a screenshot, and the other invoices are still processed.
 
 ## Folders
-- `Input/Invoices/` the 12 December invoices, INV-4101.pdf to INV-4112.pdf. Two layouts:
-  - Layout A: `Invoice No: INV-4101`, `Date: 01/12/2026`, `Total: 10,000.00 EGP`
-  - Layout B: `Invoice #INV-4102`, `Issued on 02/12/2026`, `Amount Due - EGP 6,450.00`
-  - One file is damaged on purpose. Your robot must not stop because of it.
-- `Data/Vendors.xlsx` the approved vendors. Only rows with Active = Yes count.
-- `Data/Invoices_Register.xlsx` the register (it stands in for the ERP). Header row only: the performer appends one row per posted invoice.
-- `Tests/Test_CheckInvoiceRules.xlsx` 8 rows for the data-driven test case of CheckInvoiceRules.xaml. RegisterInvoiceNos is a list separated by `;`.
 
-## Suggested repository layout
-```
-AlNour_InvoiceDispatcher/   (process project)
-AlNour_InvoicePerformer/    (REFramework template; CheckInvoiceRules.xaml and its test cases live here)
-Input/  Data/  Tests/       (from this starter)
-README.md                   (repository link, team members and roles)
-```
+| Folder | Content |
+|---|---|
+| `AlNour_InvoiceDispatcher/` | Dispatcher project |
+| `AlNour_InvoicePerformer/` | Performer project and test cases |
+| `Input/Invoices/` | The 12 invoice files |
+| `Data/` | Approved vendors and the invoice register |
+| `Tests/` | Test data for the business rules |
 
-## Config.xlsx rows to add in the performer
-| Sheet | Name | Value |
-|---|---|---|
-| Settings | OrchestratorQueueName | AlNour_Invoices |
-| Settings | InvoicesFolder | Input\Invoices |
-| Settings | RegisterPath | Data\Invoices_Register.xlsx |
-| Settings | VendorsPath | Data\Vendors.xlsx |
-| Settings | ApprovalLimit | 50000 |
-| Constants | MaxRetryNumber | 0 (the queue retries: set Max # retries = 2 on the queue) |
+## Setup
 
-## Orchestrator
-Use the Automation Cloud Community tenant (free). The team lead creates the queue AlNour_Invoices with
-Enforce unique references = Yes and Max # retries = 2, and invites the team.
+1. Use UiPath Studio 2027.0 and connect it to Orchestrator.
+2. Create a queue named `AlNour_Invoices` with **Enforce unique references** turned on, **Auto retry** turned on and **Max # of retries** set to 2.
+3. Open each project and let Studio restore the packages.
+
+Settings are kept in `Data/Config.json` for the dispatcher and `Data/Config.xlsx` for the performer. All paths are relative to the repository folder.
+
+## How to run
+
+1. Make sure the register has only its header row.
+2. Run the dispatcher.
+3. Run the performer.
+
+## Expected results
+
+| Item | Result |
+|---|---|
+| Queue items added by the dispatcher | 12 |
+| Successful | 8 (including 1 that needs approval) |
+| Business exceptions | 3 |
+| System exceptions | 1 invoice, tried 3 times |
+| Register rows | 8 |
+| Register total | 132,550.00 EGP |
+
+A second run of both projects adds no new queue items and no new register rows.
+
+## Tests
+
+Open the performer project, open **Test Explorer** and click **Run All**. There are 9 tests: 8 data-driven rows and one case for a total just over the approval limit.
