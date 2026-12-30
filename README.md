@@ -86,7 +86,7 @@ A second run of both projects adds no new queue items and no new register rows.
 - `Evidence/queue_statuses.png`: queue items and their final statuses
 - `Evidence/test_explorer.png`: test results
 - `Evidence/logs_by_InvoiceFile.csv`: run logs for each invoice
-- `Evidence/INV-4107_try1.png` to `try3.png`: the damaged file failing three times
+- `Evidence/INV-4107_try1.png` to `try3.png`: screenshots taken at each of the three tries of the damaged file
 - `Evidence/analyzer_dispatcher.png` and `analyzer_performer.png`: Workflow Analyzer results
 
 ## Tests
