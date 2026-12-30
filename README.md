@@ -78,7 +78,9 @@ A second run of both projects adds no new queue items and no new register rows.
 |---|---|
 | Damaged invoice file | Takes a screenshot, the queue retries it, and the other invoices are still processed |
 | Register file is open in Excel | Writes no rows and stops after 3 system errors in a row. The other invoices stay in the queue |
-| Orchestrator cannot be reached | Tries 3 times to get an item, logs the error and marks the job as failed |
+| Orchestrator cannot be reached | Tries twice to get an item, logs the error and marks the job as failed |
+
+The robot captures the screen at the moment of failure. Studio's Output panel can lag behind, so a screenshot may show earlier lines. The log export lists all three tries with times.
 
 ## Submitted files
 
@@ -88,6 +90,8 @@ A second run of both projects adds no new queue items and no new register rows.
 - `Evidence/logs_by_InvoiceFile.csv`: run logs for each invoice
 - `Evidence/INV-4107_try1.png` to `try3.png`: screenshots taken at each of the three tries of the damaged file
 - `Evidence/analyzer_dispatcher.png` and `analyzer_performer.png`: Workflow Analyzer results
+
+Analyzer: 0 errors. The warnings are the test argument names (they match the test data columns), one nested If in the rule order, and the Automation Hub URL rule.
 
 ## Tests
 
