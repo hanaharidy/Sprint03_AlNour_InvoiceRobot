@@ -492,6 +492,7 @@
                 <ui:AddLogFields DisplayName="Add system error type" sap:VirtualizedContainerService.HintSize="616,123" sap2010:WorkflowViewState.IdRef="AddLogFields_7">
                   <ui:AddLogFields.Fields>
                     <InArgument x:TypeArguments="x:String" x:Key="ErrorType">System</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="InvoiceFile">[in_TransactionItem.SpecificContent("FileName").ToString]</InArgument>
                   </ui:AddLogFields.Fields>
                 </ui:AddLogFields>
                 <Assign DisplayName="Count failed try" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_13">
