@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ExtractInvoiceFields" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtractInvoiceFields" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property Name="out_Total" Type="OutArgument(x:String)" />
     <x:Property Name="out_Vendor" Type="OutArgument(x:String)" />
@@ -90,7 +90,7 @@
       <AssemblyReference>System.CodeDom</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ExtractInvoiceFields" sap:VirtualizedContainerService.HintSize="852.4000000000001,712" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ExtractInvoiceFields" sap:VirtualizedContainerService.HintSize="828.4000000000001,886.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -120,7 +120,7 @@
         <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(in_Text, "(?:Total:|Amount Due\s*-)\s*(?:EGP\s*)?([\d,]+\.\d{2})").Groups(1).Value.Replace(",", "").Trim]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Extract vendor from first line" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="Assign_4">
+    <Assign DisplayName="Extract vendor from first line" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[out_Vendor]</OutArgument>
       </Assign.To>
@@ -128,5 +128,6 @@
         <InArgument x:TypeArguments="x:String">[in_Text.Trim.Split(ControlChars.Lf)(0).Trim]</InArgument>
       </Assign.Value>
     </Assign>
+    <ui:LogMessage DisplayName="Log extracted invoice fields" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Extracted invoice &quot; &amp; out_InvoiceNo &amp; &quot;, vendor &quot; &amp; out_Vendor &amp; &quot;, date &quot; &amp; out_InvoiceDate &amp; &quot;, total &quot; &amp; out_Total]" />
   </Sequence>
 </Activity>

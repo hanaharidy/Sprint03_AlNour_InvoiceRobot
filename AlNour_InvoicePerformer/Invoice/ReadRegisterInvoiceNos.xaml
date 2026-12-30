@@ -46,6 +46,7 @@
       <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>UiPath.Excel.Activities</x:String>
       <x:String>UiPath.Platform</x:String>
+      <x:String>System.Numerics</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -108,9 +109,10 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
       <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ReadRegisterInvoiceNos" sap:VirtualizedContainerService.HintSize="835.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ReadRegisterInvoiceNos" sap:VirtualizedContainerService.HintSize="834.4000000000001,730.0566666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dt_Register" />
     </Sequence.Variables>
@@ -120,7 +122,7 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:ReadRange AddHeaders="True" DataTable="[dt_Register]" DisplayName="Read - Existing Register Invoice Numbers" sap:VirtualizedContainerService.HintSize="449.6,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1:A1000" SheetName="Register" WorkbookPathResource="[LocalResource.FromPath(in_RegisterPath)]" />
-    <Assign DisplayName="Build - Existing Invoice Numbers Array" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Build - Existing Invoice Numbers Array" sap:VirtualizedContainerService.HintSize="449.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="s:String[]">[out_InvoiceNos]</OutArgument>
       </Assign.To>
@@ -131,5 +133,6 @@ Where(Function(value) Not String.IsNullOrWhiteSpace(value)).
 ToArray()]</InArgument>
       </Assign.Value>
     </Assign>
+    <ui:LogMessage DisplayName="Log register invoice count" sap:VirtualizedContainerService.HintSize="449.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Register invoice numbers read: &quot; &amp; out_InvoiceNos.Length.ToString]" />
   </Sequence>
 </Activity>
